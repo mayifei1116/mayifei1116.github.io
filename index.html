@@ -1,13 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的个人网站</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f7f5ed; color: #183e37; font: 1rem/1.7 system-ui, sans-serif; }
+        main { width: min(64rem, 90%); margin: auto; padding: clamp(2rem, 8vh, 6rem) 0; }
+        header { border-bottom: 1px solid #b8c4b9; padding-bottom: .75rem; font-weight: 650; }
+        h1 { margin: 2rem 0 0; font: 500 clamp(3rem, 10vw, 7rem)/1.1 Georgia, serif; letter-spacing: -.055em; }
+        p { margin: .8rem 0 2rem; }
+        .landscape { position: relative; overflow: hidden; height: clamp(12rem, 28vw, 19rem); border-radius: .5rem; background: linear-gradient(#f0ba90, #ffe0a5); }
+        .landscape::before, .landscape::after { content: ""; position: absolute; inset: 30% -3% -1%; background: #689084; clip-path: polygon(0 70%, 18% 27%, 33% 53%, 56% 0, 78% 47%, 91% 21%, 100% 42%, 100% 100%, 0 100%); }
+        .landscape::after { inset: 48% -3% -1%; background: #2a5c50; transform: scaleX(-1); }
+        .sun { position: absolute; width: clamp(3rem, 7vw, 5rem); aspect-ratio: 1; top: 15%; left: 23%; background: #fff3c9; border-radius: 50%; }
+        section { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.4rem 0; }
+        h2 { font-size: 1.35rem; margin: 0; }
+        section p { margin: .25rem 0 0; }
+        a { color: inherit; text-underline-offset: .3em; }
+        a:hover { color: #476955; }
+    </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>欢迎来到我的第一个个人网站！</p>
+    <main>
+        <header>我的个人网站</header>
+        <h1 lang="en">Hello, World!</h1>
+        <p>欢迎来到我的第一个个人网站！</p>
+        <div class="landscape" aria-hidden="true"><span class="sun"></span></div>
+        <section aria-labelledby="projects">
+            <div>
+                <h2 id="projects">代码与项目</h2>
+                <p>这个小站本身也是一个项目。你可以看看它是怎么搭起来的。</p>
+            </div>
+            <a href="https://github.com/mayifei1116/mayifei1116.github.io">查看小站源码</a>
+        </section>
+    </main>
 </body>
 </html>
