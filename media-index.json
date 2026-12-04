@@ -1,0 +1,13 @@
+---
+layout: null
+---
+[
+{% assign first_file = true %}
+{% for file in site.static_files %}
+  {% assign prefix = file.path | slice: 0, 7 %}
+  {% if prefix == '/media/' %}
+    {% unless first_file %},{% endunless %}{{ file.path | jsonify }}
+    {% assign first_file = false %}
+  {% endif %}
+{% endfor %}
+]
